@@ -1,8 +1,12 @@
 class Solution:
     def findDuplicate(self, nums: list[int]) -> int:
-        nums.sort()
-        for i in range(len(nums)):
-            if nums[i+1]-nums[i]==0:
-                return nums[i]
+        my_map = {}
 
-        
+        for i in nums:
+            my_map[i] = my_map.get(i, 0) + 1
+
+        for key, value in my_map.items():
+            if value > 1:
+                return key
+
+        return -1
