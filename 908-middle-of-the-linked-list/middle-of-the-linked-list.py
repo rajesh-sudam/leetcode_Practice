@@ -21,7 +21,6 @@ class Solution:
         # return temp
         slow=head
         fast=head
-        arr=[]
         while fast and fast.next:
             slow=slow.next
             fast=fast.next.next
